@@ -3,47 +3,54 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
-  <meta name="theme-color" content="#0b0d10" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>ARAB STRIKE</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>ARAB STRIKE — Operation Red Dune</title>
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <main id="game-shell">
     <canvas id="game" width="1280" height="720" aria-label="Arab Strike game canvas"></canvas>
 
-    <section id="start-screen" class="overlay show">
-      <div class="panel">
-        <div class="eyebrow">EX™ PLAYABLE WORLDS</div>
-        <h1>ARAB STRIKE</h1>
-        <p>Original browser run-and-gun prototype.</p>
-        <button id="start-btn">START MISSION</button>
-        <div class="controls-hint">A/D or ←/→ move · W/SPACE jump · J/F fire · K/G grenade</div>
+    <section id="start-screen" class="overlay show" aria-label="Start Arab Strike">
+      <div class="start-card">
+        <div class="brandline"><span>EX™ PLAYABLE WORLDS</span><i></i><span>V12</span></div>
+        <div class="title-wrap">
+          <div class="title-kicker">OPERATION</div>
+          <h1>ARAB<br><strong>STRIKE</strong></h1>
+          <div class="title-sub">RED DUNE</div>
+        </div>
+        <button id="start-btn"><span>START MISSION</span><b>▶</b></button>
+        <div class="micro">RUN • FIRE • SURVIVE</div>
+        <div class="desktop-hint">A/D MOVE · W/SPACE JUMP · J/F FIRE · K/G BOMB</div>
       </div>
+      <div class="edition">フサム | experience™</div>
     </section>
 
-    <section id="gameover-screen" class="overlay">
-      <div class="panel">
-        <div class="eyebrow">MISSION STATUS</div>
+    <section id="gameover-screen" class="overlay result">
+      <div class="result-card">
+        <div class="brandline"><span>MISSION STATUS</span><i></i><span>EX™</span></div>
         <h2 id="gameover-title">MISSION FAILED</h2>
-        <p id="gameover-score">SCORE 000000</p>
-        <button id="restart-btn">RESTART</button>
+        <p id="gameover-score">SCORE 0000000</p>
+        <button id="restart-btn"><span>REDEPLOY</span><b>↻</b></button>
       </div>
     </section>
 
-    <div id="mobile-controls" aria-hidden="true">
+    <div id="mobile-controls" aria-label="Touch controls">
       <div class="left-pad">
-        <button data-action="left" class="round">◀</button>
-        <button data-action="right" class="round">▶</button>
+        <button data-action="left" class="round" aria-label="Move left">◀</button>
+        <button data-action="right" class="round" aria-label="Move right">▶</button>
       </div>
       <div class="right-pad">
-        <button data-action="jump" class="action jump">JUMP</button>
-        <button data-action="fire" class="action fire">FIRE</button>
-        <button data-action="grenade" class="action grenade">BOMB</button>
+        <button data-action="jump" class="action jump" aria-label="Jump"><span>↑</span><small>JUMP</small></button>
+        <button data-action="grenade" class="action grenade" aria-label="Bomb"><span>◆</span><small>BOMB</small></button>
+        <button data-action="fire" class="action fire" aria-label="Fire"><span>●</span><small>FIRE</small></button>
       </div>
     </div>
   </main>
-  <script type="module" src="src/main.js"></script>
-  <script>if ('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));</script>
+  <script type="module" src="src/main.js?v=12"></script>
+  <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=12').catch(()=>{}));</script>
 </body>
 </html>

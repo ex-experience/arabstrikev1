@@ -1,43 +1,23 @@
-# ARAB STRIKE — Original Browser Run-and-Gun Source
+# ARAB STRIKE V12 — Operation Red Dune
 
-A clean-room, original HTML5/Canvas run-and-gun prototype inspired by classic arcade pacing. It does **not** contain SNK/Metal Slug source code, ROM data, sprites, music, maps, or other copyrighted game assets.
+Original browser run-and-gun game for EX™ PLAYABLE WORLDS.
 
-## Features
-- Desktop keyboard controls
-- Mobile Pointer Events / touch controls
-- Run, jump, fire, grenades
-- Rifle, HMG, Shotgun pickups
-- Soldiers, heavy soldiers, turrets, boss unit
-- Scoring, timer, health, ammo and bombs HUD
-- Camera follow and multi-layer desert parallax
-- Responsive full-screen browser layout
-- No build step and no dependencies
+## V12 upgrade
+- High-detail original 2D desert-night art direction rendered in Canvas
+- Animated player/enemy/turret/armored-boss visuals
+- Parallax village, palms, dunes, moon, atmospheric lighting and foreground detail
+- Particle VFX: muzzle flash, sparks, smoke, debris, dust and screen shake
+- Procedural Web Audio music and original SFX (rifle, HMG, shotgun, explosions, pickups, warning)
+- Mobile touch controls + keyboard controls
+- New cinematic HUD, boss warning and mission presentation
+- Network-first service worker cache refresh for GitHub Pages
 
-## Run
-Because JavaScript modules are used, serve the folder over a local HTTP server:
+No Metal Slug source code, graphics, music, names, maps or proprietary assets are included.
 
-```bash
-python3 -m http.server 8080
-```
+## Open in VS Code
+1. Open this folder in VS Code.
+2. Use **Terminal → Run Task → Serve ARAB STRIKE V12**.
+3. Open `http://localhost:8080` in your browser.
+4. Run **Terminal → Run Task → Check JavaScript** before deployment.
 
-Then open `http://localhost:8080`.
-
-## Controls
-- Move: `A/D` or arrow keys
-- Jump: `W`, `ArrowUp`, or `Space`
-- Fire: `J` or `F`
-- Grenade: `K` or `G`
-- Mobile: on-screen buttons
-
-## Project structure
-- `index.html` — game shell and UI
-- `styles.css` — responsive/mobile presentation
-- `src/config.js` — game constants
-- `src/input.js` — keyboard + Pointer Event input
-- `src/entities.js` — player, enemies, projectiles, pickups, boss
-- `src/world.js` — procedural background/parallax scene
-- `src/game.js` — mission loop, collisions, camera and HUD
-- `src/main.js` — startup/restart integration
-
-## Commercialization note
-Before publishing commercially, replace placeholder procedural/vector visuals and sounds with assets you own or have licensed. Keep ARAB STRIKE branding distinct from third-party game franchises.
+For GitHub Pages, upload the contents of this folder to the repository root (including `src/`, `styles.css`, `manifest.webmanifest`, and `service-worker.js`).
