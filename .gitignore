@@ -1,0 +1,3 @@
+﻿# Prevent accidental nested repository gitlink from breaking GitHub Pages
+/arabstrikev1/
+
