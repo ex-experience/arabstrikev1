@@ -1,0 +1,10 @@
+{
+  "name": "ARAB STRIKE",
+  "short_name": "ARAB STRIKE",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050607",
+  "theme_color": "#0b0d10",
+  "description": "Original browser run-and-gun game prototype."
+}

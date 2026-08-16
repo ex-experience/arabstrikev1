@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>ARAB STRIKE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" width="1280" height="720" aria-label="Arab Strike game canvas"></canvas>
+
+    <section id="start-screen" class="overlay show">
+      <div class="panel">
+        <div class="eyebrow">EX™ PLAYABLE WORLDS</div>
+        <h1>ARAB STRIKE</h1>
+        <p>Original browser run-and-gun prototype.</p>
+        <button id="start-btn">START MISSION</button>
+        <div class="controls-hint">A/D or ←/→ move · W/SPACE jump · J/F fire · K/G grenade</div>
+      </div>
+    </section>
+
+    <section id="gameover-screen" class="overlay">
+      <div class="panel">
+        <div class="eyebrow">MISSION STATUS</div>
+        <h2 id="gameover-title">MISSION FAILED</h2>
+        <p id="gameover-score">SCORE 000000</p>
+        <button id="restart-btn">RESTART</button>
+      </div>
+    </section>
+
+    <div id="mobile-controls" aria-hidden="true">
+      <div class="left-pad">
+        <button data-action="left" class="round">◀</button>
+        <button data-action="right" class="round">▶</button>
+      </div>
+      <div class="right-pad">
+        <button data-action="jump" class="action jump">JUMP</button>
+        <button data-action="fire" class="action fire">FIRE</button>
+        <button data-action="grenade" class="action grenade">BOMB</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+  <script>if ('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));</script>
+</body>
+</html>
