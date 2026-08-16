@@ -2,19 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "ARAB STRIKE V12: Serve",
+      "label": "Serve ARABIA STRIKE V13",
       "type": "shell",
       "command": "python -m http.server 8080",
-      "options": { "cwd": "${workspaceFolder}" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+      "problemMatcher": []
     },
     {
-      "label": "ARAB STRIKE V12: Check JavaScript",
+      "label": "Check JavaScript",
       "type": "shell",
-      "command": "Get-ChildItem src\\*.js, service-worker.js | ForEach-Object { node --check $_.FullName; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; Write-Host 'ARAB STRIKE V12: JavaScript syntax OK'",
-      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] } },
+      "command": "node --check src/main.js && node --check src/game.js && node --check src/entities.js && node --check src/input.js && node --check src/audio.js && node --check src/vfx.js && node --check src/world.js && node --check src/art.js && node --check src/config.js",
       "problemMatcher": []
     }
   ]

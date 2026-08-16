@@ -1,35 +1,40 @@
-import { ArabStrikeGame } from './game.js';
+import { ArabiaStrikeGame } from './game.js';
+import { GAME } from './config.js';
 
-const canvas=document.querySelector('#game');
-const start=document.querySelector('#start-screen');
-const over=document.querySelector('#gameover-screen');
-const title=document.querySelector('#gameover-title');
-const score=document.querySelector('#gameover-score');
-const startBtn=document.querySelector('#start-btn');
-const restartBtn=document.querySelector('#restart-btn');
+const $=s=>document.querySelector(s);
+const canvas=$('#game'), boot=$('#boot'), result=$('#result'), pause=$('#pause-screen');
+const startBtn=$('#start-btn'), restartBtn=$('#restart-btn'), resumeBtn=$('#resume-btn');
+const modeBtn=$('#mode-btn'), crtBtn=$('#crt-btn'), soundBtn=$('#sound-btn');
+const resultTitle=$('#result-title'), resultMeta=$('#result-meta');
+let mode='1P',crt=true,muted=false;
 
-const game=new ArabStrikeGame(canvas,({win,score:pts})=>{
-  title.textContent=win?'MISSION COMPLETE':'MISSION FAILED';
-  score.textContent=`SCORE ${String(pts).padStart(7,'0')}`;
-  over.classList.add('show');
+const game=new ArabiaStrikeGame(canvas,({win,score,rescued})=>{
+  resultTitle.textContent=win?'MISSION COMPLETE':'MISSION FAILED';
+  resultMeta.textContent=`SCORE ${String(score).padStart(7,'0')} · RESCUED ${rescued}`;
+  result.classList.add('show');document.documentElement.dataset.gameState=win?'complete':'failed';
+},reason=>{
+  $('#pause-reason').textContent=reason;pause.classList.add('show');document.documentElement.dataset.gameState='paused';
 });
+game.launch();
 
-startBtn.addEventListener('click',async()=>{startBtn.disabled=true;await game.start();start.classList.remove('show');over.classList.remove('show');document.documentElement.dataset.arabStrikeGame='running';document.documentElement.dataset.arabStrikeVersion='12.0.0';startBtn.disabled=false;});
-restartBtn.addEventListener('click',async()=>{restartBtn.disabled=true;await game.start();over.classList.remove('show');restartBtn.disabled=false;});
-
-addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('visibilitychange',()=>{if(document.hidden) game.running=false;});
-
-
-// Automated deployment smoke-test hook. It only activates with ?agentSmoke=1.
-if (new URLSearchParams(location.search).get('agentSmoke') === '1') {
-  setTimeout(() => {
-    try {
-      startBtn.click();
-      document.documentElement.dataset.arabStrikeSmoke = 'requested';
-    } catch (error) {
-      document.documentElement.dataset.arabStrikeSmoke = 'failed';
-      console.error('ARAB STRIKE agent smoke test failed', error);
-    }
-  }, 120);
+async function start(){
+  startBtn.disabled=true;await game.start(mode);boot.classList.remove('show');result.classList.remove('show');pause.classList.remove('show');document.documentElement.dataset.gameState='running';document.documentElement.dataset.gameVersion=GAME.version;startBtn.disabled=false;
 }
+startBtn.addEventListener('click',start);
+restartBtn.addEventListener('click',async()=>{await game.start(mode);result.classList.remove('show');document.documentElement.dataset.gameState='running';});
+resumeBtn.addEventListener('click',()=>{game.resume();pause.classList.remove('show');document.documentElement.dataset.gameState='running';});
+modeBtn.addEventListener('click',()=>{mode=mode==='1P'?'2P':'1P';modeBtn.textContent=`MODE ${mode}`;});
+crtBtn.addEventListener('click',()=>{crt=!crt;document.body.classList.toggle('crt-off',!crt);crtBtn.textContent=crt?'CRT ON':'CRT OFF';});
+soundBtn.addEventListener('click',()=>{muted=!muted;game.audio.setMuted(muted);soundBtn.textContent=muted?'SOUND OFF':'SOUND ON';});
+addEventListener('contextmenu',e=>e.preventDefault());
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&game.running)game.pause('APP INTERRUPTED');
+});
+addEventListener('pagehide',()=>{if(game.running)game.pause('SESSION PAUSED');});
+addEventListener('blur',()=>game.input.clear());
+
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=13').catch(()=>{}));
+
+window.__arabiaStrike={game,GAME,start};
+if(new URLSearchParams(location.search).get('autostart')==='1')setTimeout(()=>start(),150);

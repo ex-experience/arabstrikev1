@@ -1,9 +1,10 @@
 {
-  "name":"ARAB STRIKE — Operation Red Dune",
-  "short_name":"ARAB STRIKE",
-  "start_url":"./",
-  "display":"fullscreen",
-  "background_color":"#050609",
-  "theme_color":"#090b10",
-  "orientation":"landscape"
+  "name": "ARABIA STRIKE — Operation Red Dune",
+  "short_name": "ARABIA STRIKE",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#050609",
+  "theme_color": "#090b10",
+  "orientation": "any",
+  "description": "Original EX™ browser run-and-gun arcade game."
 }

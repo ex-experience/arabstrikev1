@@ -1,56 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
-  <meta name="theme-color" content="#090b10" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <title>ARAB STRIKE — Operation Red Dune</title>
-  <link rel="stylesheet" href="styles.css?v=12" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ARABIA STRIKE — Operation Red Dune</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
-  <main id="game-shell">
-    <canvas id="game" width="1280" height="720" aria-label="Arab Strike game canvas"></canvas>
+<main id="shell">
+  <canvas id="game" width="304" height="224" aria-label="Arabia Strike game"></canvas>
+  <div class="crt-layer" aria-hidden="true"></div>
 
-    <section id="start-screen" class="overlay show" aria-label="Start Arab Strike">
-      <div class="start-card">
-        <div class="brandline"><span>EX™ PLAYABLE WORLDS</span><i></i><span>V12</span></div>
-        <div class="title-wrap">
-          <div class="title-kicker">OPERATION</div>
-          <h1>ARAB<br><strong>STRIKE</strong></h1>
-          <div class="title-sub">RED DUNE</div>
-        </div>
-        <button id="start-btn"><span>START MISSION</span><b>▶</b></button>
-        <div class="micro">RUN • FIRE • SURVIVE</div>
-        <div class="desktop-hint">A/D MOVE · W/SPACE JUMP · J/F FIRE · K/G BOMB</div>
-      </div>
-      <div class="edition">フサム | experience™</div>
-    </section>
-
-    <section id="gameover-screen" class="overlay result">
-      <div class="result-card">
-        <div class="brandline"><span>MISSION STATUS</span><i></i><span>EX™</span></div>
-        <h2 id="gameover-title">MISSION FAILED</h2>
-        <p id="gameover-score">SCORE 0000000</p>
-        <button id="restart-btn"><span>REDEPLOY</span><b>↻</b></button>
-      </div>
-    </section>
-
-    <div id="mobile-controls" aria-label="Touch controls">
-      <div class="left-pad">
-        <button data-action="left" class="round" aria-label="Move left">◀</button>
-        <button data-action="right" class="round" aria-label="Move right">▶</button>
-      </div>
-      <div class="right-pad">
-        <button data-action="jump" class="action jump" aria-label="Jump"><span>↑</span><small>JUMP</small></button>
-        <button data-action="grenade" class="action grenade" aria-label="Bomb"><span>◆</span><small>BOMB</small></button>
-        <button data-action="fire" class="action fire" aria-label="Fire"><span>●</span><small>FIRE</small></button>
-      </div>
+  <section id="boot" class="screen show">
+    <div class="keyart" role="img" aria-label="Arabia Strike key art"></div>
+    <div class="boot-shade"></div>
+    <div class="brand-lock">
+      <div class="micro">フサム | experience™ · EX™ PLAYABLE WORLDS</div>
+      <h1><span>ARABIA</span><strong>STRIKE</strong></h1>
+      <div class="arabic">إريبيا سترايك</div>
+      <div class="tag">RUN · GUN · SURVIVE</div>
     </div>
-  </main>
-  <script type="module" src="src/main.js?v=12"></script>
-  <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=12').catch(()=>{}));</script>
+    <div class="menu">
+      <button id="start-btn" class="primary">START MISSION <b>▶</b></button>
+      <div class="menu-row">
+        <button id="mode-btn">MODE 1P</button><button id="crt-btn">CRT ON</button><button id="sound-btn">SOUND ON</button>
+      </div>
+      <div class="features"><span>HUMMER COMBAT</span><span>HOSTAGE RESCUE</span><span>5 WEAPONS</span><span>SECRET ROUTE</span><span>LOCAL CO-OP</span></div>
+    </div>
+    <div class="preview-strip">
+      <figure class="p-city"><figcaption>ARABIAN CITY</figcaption></figure>
+      <figure class="p-hummer"><figcaption>HUMMER ASSAULT</figcaption></figure>
+      <figure class="p-boss"><figcaption>BOSS ENCOUNTER</figcaption></figure>
+    </div>
+    <div class="controls-hint">P1 A/D · W/SPACE · J FIRE · K BOMB · E VEHICLE &nbsp; | &nbsp; P2 ARROWS · N FIRE · M BOMB · / VEHICLE</div>
+  </section>
+
+  <section id="pause-screen" class="screen result-screen">
+    <div class="result-card"><div class="micro">MISSION INTERRUPTED</div><h2>PAUSED</h2><p id="pause-reason">APP INTERRUPTED</p><button id="resume-btn" class="primary">RESUME <b>▶</b></button></div>
+  </section>
+
+  <section id="result" class="screen result-screen">
+    <div class="result-card"><div class="micro">MISSION STATUS</div><h2 id="result-title">MISSION FAILED</h2><p id="result-meta">SCORE 0000000</p><button id="restart-btn" class="primary">REDEPLOY <b>↻</b></button></div>
+  </section>
+
+  <div id="touch" aria-label="Touch controls">
+    <div class="touch-left"><button data-action="left">◀</button><button data-action="right">▶</button></div>
+    <div class="touch-right"><button data-action="action" class="small">USE</button><button data-action="jump">↑<small>JUMP</small></button><button data-action="bomb" class="bomb">◆<small>BOMB</small></button><button data-action="fire" class="fire">●<small>FIRE</small></button></div>
+  </div>
+</main>
+<script type="module" src="src/main.js?v=13"></script>
 </body>
 </html>

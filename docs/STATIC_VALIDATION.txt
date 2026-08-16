@@ -1,0 +1,19 @@
+ARABIA STRIKE V13 STATIC VALIDATION
+========================================
+ARABIA STRIKE title: PASS
+Arabic corrected title: PASS
+V13 config: PASS
+304x224: PASS
+Hummer: PASS
+Hostages: PASS
+2P mode: PASS
+Resume path: PASS
+Input interruption reset: PASS
+Strict SW install: PASS
+
+Import / asset errors: 0
+None
+
+Node syntax: PASS for all src/*.js
+Headless Chromium runtime: NOT VERIFIED in container (GPU/DBus fatal in environment).
+Required next verification: run locally/device QA before production replacement.

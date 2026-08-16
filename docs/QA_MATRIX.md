@@ -1,0 +1,24 @@
+# V13 QA Matrix
+- Chromium desktop 1366×768 / 1440×900 / 4K
+- Firefox desktop
+- Safari/WebKit desktop
+- iPhone SE-class portrait/landscape
+- modern iPhone portrait/landscape
+- iPad portrait/landscape
+- Android small / modern / tablet
+- P1 keyboard
+- P2 local co-op
+- touch multi-touch move+fire
+- app background → explicit resume
+- blur/pagehide input reset
+- offline after first successful cache
+- enter/exit Hummer
+- destroy Hummer
+- rescue all hostages
+- each weapon pickup and ammo fallback
+- overfed state
+- secret-route mummy state
+- boss phase 1/2/3
+- mission timeout
+- death + redeploy
+- service worker update from V12 → V13
