@@ -1,57 +1,9 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#090b10">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ARABIA STRIKE — Operation Red Dune</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=13">
-</head>
-<body>
-<main id="shell">
-  <canvas id="game" width="304" height="224" aria-label="Arabia Strike game"></canvas>
-  <div class="crt-layer" aria-hidden="true"></div>
-
-  <section id="boot" class="screen show">
-    <div class="keyart" role="img" aria-label="Arabia Strike key art"></div>
-    <div class="boot-shade"></div>
-    <div class="brand-lock">
-      <div class="micro">フサム | experience™ · EX™ PLAYABLE WORLDS</div>
-      <h1><span>ARABIA</span><strong>STRIKE</strong></h1>
-      <div class="arabic">إريبيا سترايك</div>
-      <div class="tag">RUN · GUN · SURVIVE</div>
-    </div>
-    <div class="menu">
-      <button id="start-btn" class="primary">START MISSION <b>▶</b></button>
-      <div class="menu-row">
-        <button id="mode-btn">MODE 1P</button><button id="crt-btn">CRT ON</button><button id="sound-btn">SOUND ON</button>
-      </div>
-      <div class="features"><span>HUMMER COMBAT</span><span>HOSTAGE RESCUE</span><span>5 WEAPONS</span><span>SECRET ROUTE</span><span>LOCAL CO-OP</span></div>
-    </div>
-    <div class="preview-strip">
-      <figure class="p-city"><figcaption>ARABIAN CITY</figcaption></figure>
-      <figure class="p-hummer"><figcaption>HUMMER ASSAULT</figcaption></figure>
-      <figure class="p-boss"><figcaption>BOSS ENCOUNTER</figcaption></figure>
-    </div>
-    <div class="controls-hint">P1 A/D · W/SPACE · J FIRE · K BOMB · E VEHICLE &nbsp; | &nbsp; P2 ARROWS · N FIRE · M BOMB · / VEHICLE</div>
-  </section>
-
-  <section id="pause-screen" class="screen result-screen">
-    <div class="result-card"><div class="micro">MISSION INTERRUPTED</div><h2>PAUSED</h2><p id="pause-reason">APP INTERRUPTED</p><button id="resume-btn" class="primary">RESUME <b>▶</b></button></div>
-  </section>
-
-  <section id="result" class="screen result-screen">
-    <div class="result-card"><div class="micro">MISSION STATUS</div><h2 id="result-title">MISSION FAILED</h2><p id="result-meta">SCORE 0000000</p><button id="restart-btn" class="primary">REDEPLOY <b>↻</b></button></div>
-  </section>
-
-  <div id="touch" aria-label="Touch controls">
-    <div class="touch-left"><button data-action="left">◀</button><button data-action="right">▶</button></div>
-    <div class="touch-right"><button data-action="action" class="small">USE</button><button data-action="jump">↑<small>JUMP</small></button><button data-action="bomb" class="bomb">◆<small>BOMB</small></button><button data-action="fire" class="fire">●<small>FIRE</small></button></div>
-  </div>
-</main>
-<script type="module" src="src/main.js?v=13"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#08090b"><title>ARABIA STRIKE V14 — Sprite Production Alpha</title><link rel="stylesheet" href="styles.css"></head><body>
+<main id="shell"><canvas id="game" width="608" height="342"></canvas><div class="scan"></div>
+<section id="boot" class="screen show"><div class="cover"></div><div class="shade"></div><div class="hero"><div class="micro">フサム | experience™ · EX™ PLAYABLE WORLDS</div><div class="v14">V14 // SPRITE PRODUCTION ALPHA</div><h1><span>ARABIA</span><strong>STRIKE</strong></h1><div class="arabic">إريبيا سترايك</div><p>OPERATION RED DUNE</p></div>
+<div class="menu"><button id="start" disabled>START MISSION <b>▶</b></button><div id="load-status">INITIALIZING…</div><div class="chips"><i>SPRITE CHARACTERS</i><i>HUMMER COMBAT</i><i>HOSTAGE RESCUE</i><i>MULTI-PHASE BOSS</i></div></div>
+<div class="cards"><figure class="city"><figcaption>ARABIAN CITY WARZONE</figcaption></figure><figure class="hummer"><figcaption>HUMMER ASSAULT</figcaption></figure><figure class="boss"><figcaption>COMMAND MECH</figcaption></figure></div></section>
+<section id="pause" class="screen modal"><div><small>MISSION INTERRUPTED</small><h2>PAUSED</h2><p>RETURN TO COMBAT WHEN READY.</p><button id="resume">RESUME ▶</button></div></section>
+<section id="result" class="screen modal"><div><small>MISSION STATUS</small><h2 id="result-title">MISSION FAILED</h2><p id="result-meta">SCORE 0000000</p><button id="retry">REDEPLOY ↻</button></div></section>
+<div id="touch"><div class="tl"><button data-action="left">◀</button><button data-action="right">▶</button></div><div class="tr"><button data-action="use" class="use">USE</button><button data-action="jump">↑<small>JUMP</small></button><button data-action="bomb" class="bomb">◆<small>BOMB</small></button><button data-action="fire" class="fire">●<small>FIRE</small></button></div></div>
+</main><script type="module" src="src/main.js"></script></body></html>

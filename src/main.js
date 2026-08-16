@@ -1,40 +1,19 @@
-import { ArabiaStrikeGame } from './game.js';
-import { GAME } from './config.js';
-
-const $=s=>document.querySelector(s);
-const canvas=$('#game'), boot=$('#boot'), result=$('#result'), pause=$('#pause-screen');
-const startBtn=$('#start-btn'), restartBtn=$('#restart-btn'), resumeBtn=$('#resume-btn');
-const modeBtn=$('#mode-btn'), crtBtn=$('#crt-btn'), soundBtn=$('#sound-btn');
-const resultTitle=$('#result-title'), resultMeta=$('#result-meta');
-let mode='1P',crt=true,muted=false;
-
-const game=new ArabiaStrikeGame(canvas,({win,score,rescued})=>{
-  resultTitle.textContent=win?'MISSION COMPLETE':'MISSION FAILED';
-  resultMeta.textContent=`SCORE ${String(score).padStart(7,'0')} · RESCUED ${rescued}`;
-  result.classList.add('show');document.documentElement.dataset.gameState=win?'complete':'failed';
-},reason=>{
-  $('#pause-reason').textContent=reason;pause.classList.add('show');document.documentElement.dataset.gameState='paused';
-});
-game.launch();
-
-async function start(){
-  startBtn.disabled=true;await game.start(mode);boot.classList.remove('show');result.classList.remove('show');pause.classList.remove('show');document.documentElement.dataset.gameState='running';document.documentElement.dataset.gameVersion=GAME.version;startBtn.disabled=false;
-}
-startBtn.addEventListener('click',start);
-restartBtn.addEventListener('click',async()=>{await game.start(mode);result.classList.remove('show');document.documentElement.dataset.gameState='running';});
-resumeBtn.addEventListener('click',()=>{game.resume();pause.classList.remove('show');document.documentElement.dataset.gameState='running';});
-modeBtn.addEventListener('click',()=>{mode=mode==='1P'?'2P':'1P';modeBtn.textContent=`MODE ${mode}`;});
-crtBtn.addEventListener('click',()=>{crt=!crt;document.body.classList.toggle('crt-off',!crt);crtBtn.textContent=crt?'CRT ON':'CRT OFF';});
-soundBtn.addEventListener('click',()=>{muted=!muted;game.audio.setMuted(muted);soundBtn.textContent=muted?'SOUND OFF':'SOUND ON';});
-addEventListener('contextmenu',e=>e.preventDefault());
-
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&game.running)game.pause('APP INTERRUPTED');
-});
-addEventListener('pagehide',()=>{if(game.running)game.pause('SESSION PAUSED');});
-addEventListener('blur',()=>game.input.clear());
-
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=13').catch(()=>{}));
-
-window.__arabiaStrike={game,GAME,start};
-if(new URLSearchParams(location.search).get('autostart')==='1')setTimeout(()=>start(),150);
+import {loadImages} from './assets.js';import {Game} from './game.js';import {CFG} from './config.js';
+const $=s=>document.querySelector(s);const canvas=$('#game'),boot=$('#boot'),result=$('#result'),pause=$('#pause');
+const start=$('#start'),resume=$('#resume'),retry=$('#retry'),status=$('#load-status'),rtitle=$('#result-title'),rmeta=$('#result-meta');
+let game;
+try{status.textContent='LOADING PRODUCTION SPRITES…';const imgs=await loadImages();game=new Game(canvas,imgs,({win,score})=>{rtitle.textContent=win?'MISSION COMPLETE':'MISSION FAILED';rmeta.textContent=`SCORE ${String(score).padStart(7,'0')}`;result.classList.add('show');document.documentElement.dataset.v14State=win?'complete':'failed'},()=>{pause.classList.add('show');document.documentElement.dataset.v14State='paused'});game.loop(performance.now());status.textContent='V14 SPRITE BUILD READY';start.disabled=false;window.__v14=game}catch(e){status.textContent='ASSET LOAD FAILED';console.error(e)}
+start.addEventListener('click',async()=>{start.disabled=true;await game.start();boot.classList.remove('show');pause.classList.remove('show');result.classList.remove('show');document.documentElement.dataset.v14State='running';document.documentElement.dataset.v14Version=CFG.version;start.disabled=false});
+resume.addEventListener('click',()=>{game.resume();pause.classList.remove('show');document.documentElement.dataset.v14State='running'});
+retry.addEventListener('click',async()=>{await game.start();result.classList.remove('show');document.documentElement.dataset.v14State='running'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.pause()});addEventListener('pagehide',()=>game?.pause());addEventListener('contextmenu',e=>e.preventDefault());
+const params=new URLSearchParams(location.search);
+if(params.get('autostart')==='1')setTimeout(()=>start.click(),500);
+if(params.get('demo')==='1')setTimeout(()=>{
+  window.dispatchEvent(new KeyboardEvent('keydown',{code:'ArrowRight'}));
+  window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyJ'}));
+  setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'Space'})),1100);
+  setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'Space'})),1250);
+  setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyK'})),2400);
+  setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyK'})),2550);
+},900);

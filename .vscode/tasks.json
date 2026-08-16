@@ -2,15 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Serve ARABIA STRIKE V13",
+      "label": "Serve V14",
       "type": "shell",
       "command": "python -m http.server 8080",
       "problemMatcher": []
     },
     {
-      "label": "Check JavaScript",
+      "label": "Check V14 JS",
       "type": "shell",
-      "command": "node --check src/main.js && node --check src/game.js && node --check src/entities.js && node --check src/input.js && node --check src/audio.js && node --check src/vfx.js && node --check src/world.js && node --check src/art.js && node --check src/config.js",
+      "command": "node --check src/main.js && node --check src/game.js && node --check src/input.js && node --check src/audio.js && node --check src/assets.js && node --check src/config.js",
       "problemMatcher": []
     }
   ]
